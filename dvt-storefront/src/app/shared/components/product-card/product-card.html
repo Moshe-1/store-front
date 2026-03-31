@@ -1,0 +1,15 @@
+<article class="product-card">
+  <img [src]="product().image" [alt]="product().title" class="card-img" loading="lazy" />
+  <h3>{{ product().title }}</h3>
+  <p>{{ product().category }}</p>
+  <p>{{ product().price | currency }}</p>
+  @if (isCartItem()) {
+    <button class="btn-remove" (click)="removeFromCart.emit(product().id)">
+      Remove from Cart
+    </button>
+  } @else {
+    <button class="btn-add" (click)="addToCart.emit(product())">
+      Add to Cart
+    </button>
+  }
+</article>

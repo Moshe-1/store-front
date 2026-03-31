@@ -1,0 +1,33 @@
+<section class="catalog-container">
+  <div class="page-intro">
+    <h2>Product Catalog</h2>
+    <p>Explore our curated collection of products.</p>
+  </div>
+
+  <div class="catalog-controls">
+    <input
+      type="search"
+      placeholder="Search products..."
+      (input)="updateSearch($event)"
+      class="search-bar"
+    />
+    <span class="item-counter"> Showing {{ productService.products().length }} items </span>
+  </div>
+
+  @if (productService.isLoading()) {
+    <div class="loading-spinner">Loading products...</div>
+  } @else if (productService.error()) {
+    <div class="error-msg">{{ productService.error() }}</div>
+  } @else {
+    <div class="product-grid">
+      @for (product of productService.filteredProducts(); track product.id) {
+        <dvt-product-card
+          [product]="product"
+          (addToCart)="onAddToCart($event)"
+        />
+      } @empty {
+        <p>No products found.</p>
+      }
+    </div>
+  }
+</section>

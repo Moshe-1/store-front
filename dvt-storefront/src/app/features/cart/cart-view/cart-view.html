@@ -1,0 +1,37 @@
+<section class="cart-container">
+  <div class="cart-header-actions">
+    <div class="page-intro">
+      <h2>Your Shopping Cart</h2>
+    </div>
+
+    @if (cartService.cartItems().length > 0) {
+      <div class="summary-bar">
+        <div class="summary-info">
+          <span>Items: <strong>{{ cartService.totalItems() }}</strong></span>
+          <span>Total: <strong>{{ cartService.totalPrice() | currency }}</strong></span>
+        </div>
+        <button (click)="cartService.clearCart()" class="btn-clear-all">
+          Clear All Items
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (cartService.cartItems().length === 0) {
+    <div class="empty-cart">
+      <p>Your cart is currently empty.</p>
+      <a routerLink="/" class="btn-primary">Back to Store</a>
+    </div>
+  } @else {
+    <div class="product-grid">
+      @for (item of cartService.cartItems(); track item.id) {
+        <dvt-product-card
+          [product]="item"
+          [isCartItem]="true"
+          (removeFromCart)="cartService.removeFromCart($event)"
+        />
+      }
+    </div>
+  }
+</section>
+

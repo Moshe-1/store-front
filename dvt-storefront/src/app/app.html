@@ -1,0 +1,14 @@
+<header class="navbar">
+  <h1>DVT Storefront</h1>
+  <nav>
+    <a routerLink="/catalog" routerLinkActive="active">Catalog</a>
+    <a routerLink="/cart" routerLinkActive="active">Cart</a>
+    <a routerLink="/admin" routerLinkActive="active">Admin</a>
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<dvt-toast />
